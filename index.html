@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexLaboral Perú — LegalTech Laboral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+
+  <!-- ENCABEZADO CLARO CON ACENTOS CROMÁTICOS -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">
+        <i class="fa-solid fa-scale-balanced"></i>
+      </div>
+      <div>
+        <div class="brand-name">LexLaboral <span class="pill-celeste">PERÚ</span></div>
+        <p class="brand-subtitle">Gestión Laboral, Prevención de Desnaturalización &amp; IA de Casos</p>
+      </div>
+    </div>
+
+    <div class="color-legend" aria-label="Indicadores de estado">
+      <span class="chip chip-azul"><i class="fa-solid fa-circle"></i> Normativa</span>
+      <span class="chip chip-celeste"><i class="fa-solid fa-circle"></i> Seguimiento</span>
+      <span class="chip chip-amarillo"><i class="fa-solid fa-circle"></i> Alerta</span>
+      <span class="chip chip-rojo"><i class="fa-solid fa-circle"></i> Riesgo</span>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <nav class="tabs-bar">
+    <button class="tab-btn active" data-tab="tab-calculo">
+      <i class="fa-solid fa-calculator"></i> Beneficios e Indemnización
+    </button>
+    <button class="tab-btn" data-tab="tab-contratos">
+      <i class="fa-solid fa-file-contract"></i> Contratos, Tercerización e Intermediación
+    </button>
+    <button class="tab-btn" data-tab="tab-ia-casos">
+      <i class="fa-solid fa-robot"></i> IA de Expedientes y Preguntas
+    </button>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- =====================================================================
+         SECCIÓN 1: CALCULADORA DE BENEFICIOS SOCIALES E INDEMNIZACIÓN
+         ===================================================================== -->
+    <section id="tab-calculo" class="panel active">
+      <div class="panel-head">
+        <div>
+          <h2><i class="fa-solid fa-coins icon-azul"></i> Calculadora de Beneficios Sociales e Indemnización</h2>
+          <p>Estima CTS trunca, gratificación trunca, bonificación 9 %, vacaciones truncas e indemnización por despido arbitrario.</p>
+        </div>
+        <span class="tag-norma">D. Leg. 728 · D. Leg. 650 · Ley 27735</span>
+      </div>
+
+      <div class="grid-2">
+        <form id="form-calculo" class="card border-azul">
+          <h3 class="card-title"><i class="fa-solid fa-sliders icon-celeste"></i> Datos del Trabajador</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="calc-sueldo">Remuneración Mensual Básica (S/)</label>
+              <input type="number" id="calc-sueldo" value="3200" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="calc-bonos">Otros Conceptos Computables (S/)</label>
+              <input type="number" id="calc-bonos" value="0" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="form-group checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="calc-asig" checked />
+              <span>Incluir Asignación Familiar (S/ 113.00 / 10 % RMV ref.)</span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="calc-inicio">Fecha de Ingreso</label>
+              <input type="date" id="calc-inicio" value="2023-03-01" required />
+            </div>
+            <div class="form-group">
+              <label for="calc-cese">Fecha de Cese</label>
+              <input type="date" id="calc-cese" value="2026-12-04" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="calc-modalidad">Tipo de Contrato</label>
+              <select id="calc-modalidad">
+                <option value="indeterminado">A Plazo Indeterminado</option>
+                <option value="plazo_fijo">Sujeto a Modalidad / Plazo Fijo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="calc-motivo">Motivo del Cese</label>
+              <select id="calc-motivo">
+                <option value="despido_arbitrario">Despido Arbitrario</option>
+                <option value="renuncia">Renuncia / Mutuo Disenso</option>
+                <option value="vencimiento">Vencimiento de Plazo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="grupo-fin-pacto">
+            <label for="calc-fin-pacto">Fecha de Vencimiento Pactada (Contrato a Plazo Fijo)</label>
+            <input type="date" id="calc-fin-pacto" value="2027-06-30" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="calc-meses-cts">Meses Computables Semestre CTS (1 a 6)</label>
+              <input type="number" id="calc-meses-cts" value="1" min="0" max="6" />
+            </div>
+            <div class="form-group">
+              <label for="calc-meses-grati">Meses Computables Semestre Grati (1 a 6)</label>
+              <input type="number" id="calc-meses-grati" value="5" min="0" max="6" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="calc-meses-vac">Meses Truncos de Vacaciones (0 a 11)</label>
+            <input type="number" id="calc-meses-vac" value="9" min="0" max="11" />
+          </div>
+
+          <button type="button" class="btn btn-azul" onclick="ejecutarCalculoLaboral()">
+            <i class="fa-solid fa-calculator"></i> Calcular Beneficios e Indemnización
+          </button>
+        </form>
+
+        <div class="card border-celeste">
+          <h3 class="card-title"><i class="fa-solid fa-file-invoice-dollar icon-azul"></i> Liquidación Estimada</h3>
+          <div id="resultado-calculo" class="resultado-box">
+            <p class="muted-text">Completa los campos y haz clic en <strong>Calcular Beneficios e Indemnización</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIAGRAMA MERMAID DEL FLUJO DE LIQUIDACIÓN -->
+      <div class="card border-amarillo mt-24">
+        <h3 class="card-title"><i class="fa-solid fa-diagram-next icon-amarillo"></i> Diagrama del Flujo de Cese y Cálculo</h3>
+        <div class="mermaid">
+          flowchart LR
+            A["Fecha de Ingreso y Cese"] --> B["Remuneración Computable"]
+            B --> C["CTS + Grati + 9% + Vacaciones"]
+            A --> D{"¿Despido Arbitrario?"}
+            D -- "Sí" --> E["Indemnización (Tope 12 rem.)"]
+            D -- "No" --> F["Solo Beneficios Sociales"]
+            C --> G["Liquidación Total"]
+            E --> G
+            F --> G
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 2: SEGUIMIENTO DE CONTRATOS, TERCERIZACIÓN E INTERMEDIACIÓN
+         ===================================================================== -->
+    <section id="tab-contratos" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2><i class="fa-solid fa-shield-halved icon-rojo"></i> Seguimiento de Contratos, Tercerización e Intermediación</h2>
+          <p>Vigila vencimientos de contratos a plazo fijo, tiempos de destaque en intermediación y tercerización para prevenir desnaturalización.</p>
+        </div>
+        <span class="tag-norma">Art. 77 D. Leg. 728 · Ley 27626 · Ley 29245</span>
+      </div>
+
+      <div class="grid-2">
+        <form id="form-contrato" class="card border-celeste">
+          <h3 class="card-title"><i class="fa-solid fa-plus-circle icon-celeste"></i> Registrar Vínculo o Destaque</h3>
+
+          <div class="form-group">
+            <label for="ct-nombre">Trabajador / Empresa Tercerizadora o Service</label>
+            <input type="text" id="ct-nombre" placeholder="Ej. Ana Quispe / Logística Andina S.A.C." required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ct-tipo">Régimen / Modalidad</label>
+              <select id="ct-tipo">
+                <option value="plazo_fijo">Contrato a Plazo Fijo (D. Leg. 728)</option>
+                <option value="intermediacion">Intermediación Laboral / Service (Ley 27626)</option>
+                <option value="tercerizacion">Tercerización de Servicios (Ley 29245)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ct-servicio">Puesto o Servicio Asignado</label>
+              <input type="text" id="ct-servicio" placeholder="Ej. Suplencia / Soporte TI / Almacén" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ct-inicio">Fecha de Inicio</label>
+              <input type="date" id="ct-inicio" value="2024-06-01" required />
+            </div>
+            <div class="form-group">
+              <label for="ct-vencimiento">Fecha de Vencimiento / Término Previsto</label>
+              <input type="date" id="ct-vencimiento" value="2026-12-12" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ct-tope-meses">Plazo Máximo / Tope de Referencia (Meses)</label>
+              <input type="number" id="ct-tope-meses" value="36" min="1" />
+            </div>
+            <div class="form-group">
+              <label for="ct-meses-acum">Meses Acumulados en el Puesto/Servicio</label>
+              <input type="number" id="ct-meses-acum" value="30" min="0" step="0.5" />
+            </div>
+          </div>
+
+          <div class="form-group checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="ct-subordinacion" />
+              <span class="texto-rojo">Alerta: ¿Existe indicio de subordinación directa o permanencia más allá de lo pactado?</span>
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-celeste" onclick="agregarSeguimientoContrato()">
+            <i class="fa-solid fa-bell"></i> Agregar al Monitor de Alertas
+          </button>
+        </form>
+
+        <div class="card border-amarillo">
+          <h3 class="card-title"><i class="fa-solid fa-diagram-project icon-amarillo"></i> Mapa de Riesgo de Desnaturalización</h3>
+          <div class="mermaid">
+            flowchart TD
+              A["Contrato Plazo Fijo / Service / Tercerización"] --> B{"¿Vence pronto o excede plazo?"}
+              B -- "Sí" --> C["Riesgo Alto (Rojo): Renovar a tiempo, cesar o pasar a indeterminado"]
+              B -- "Próximo a vencer" --> D["Alerta Preventiva (Amarillo): Evaluar continuidad"]
+              B -- "Dentro de plazo" --> E["Control Activo (Celeste/Azul): Verificar autonomía"]
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-azul mt-24">
+        <h3 class="card-title"><i class="fa-solid fa-list-check icon-azul"></i> Tablero de Seguimiento y Alertas</h3>
+        <div class="table-wrap">
+          <table class="tabla-legal">
+            <thead>
+              <tr>
+                <th>Registro</th>
+                <th>Modalidad</th>
+                <th>Vencimiento</th>
+                <th>Días Restantes</th>
+                <th>Acumulado / Tope</th>
+                <th>Estado</th>
+                <th>Acción Sugerida</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-contratos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 3: IA PARA ARCHIVOS DEL CASO, RESUMEN Y PREGUNTAS
+         ===================================================================== -->
+    <section id="tab-ia-casos" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2><i class="fa-solid fa-wand-magic-sparkles icon-azul"></i> Analizador IA de Archivos del Caso y Preguntas</h2>
+          <p>Sube archivos del caso con fechas y hechos (TXT, MD, CSV, JSON o pega el texto) para obtener un resumen automático, puntos clave y hacer preguntas.</p>
+        </div>
+        <span class="tag-norma">Resumen · Fechas Clave · Q&amp;A</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card border-azul">
+          <h3 class="card-title"><i class="fa-solid fa-file-arrow-up icon-celeste"></i> 1. Cargar Archivo o Texto del Caso</h3>
+
+          <div class="upload-box" id="upload-box">
+            <i class="fa-solid fa-cloud-arrow-up icon-azul upload-icon"></i>
+            <p><strong>Selecciona uno o más archivos del caso</strong> (.txt, .md, .csv, .json, .log)</p>
+            <input type="file" id="file-input-caso" multiple accept=".txt,.md,.csv,.json,.log" />
+            <div id="archivos-cargados" class="archivos-lista"></div>
+          </div>
+
+          <div class="form-group mt-16">
+            <label for="texto-caso">Contenido del Caso / Cronología / Notas</label>
+            <textarea id="texto-caso" rows="8" placeholder="Pega aquí el relato, fechas de notificación, contratos, cartas o sube un archivo...">Expediente N° 02418-2026-JR-LA
+Trabajador: Luis Alberto Mendoza Paredes.
+Fecha de ingreso: 10/02/2023 bajo contrato por necesidad del mercado, renovado 4 veces.
+El 15/11/2026 se le cursó carta comunicando no renovación por vencimiento de plazo.
+El 20/11/2026 el trabajador sostiene que realizó labores permanentes y solicita reposición o indemnización por despido arbitrario.
+El 01/12/2026 se notificó la demanda; el plazo de contestación vence el 16/12/2026.</textarea>
+          </div>
+
+          <div class="form-row">
+            <button type="button" class="btn btn-azul" onclick="analizarCasoConIA()">
+              <i class="fa-solid fa-sparkles"></i> Resumir y Extraer Puntos Clave
+            </button>
+            <button type="button" class="btn btn-amarillo" onclick="cargarCasoEjemplo()">
+              <i class="fa-solid fa-rotate"></i> Cargar Ejemplo
+            </button>
+          </div>
+        </div>
+
+        <div class="card border-celeste">
+          <h3 class="card-title"><i class="fa-solid fa-clipboard-list icon-azul"></i> 2. Resumen y Puntos Clave del Caso</h3>
+          <div id="salida-ia-resumen" class="ia-resultado">
+            <p class="muted-text">Haz clic en <strong>Resumir y Extraer Puntos Clave</strong> para procesar el contenido cargado.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT DE PREGUNTAS SOBRE EL CASO -->
+      <div class="card border-rojo mt-24">
+        <h3 class="card-title"><i class="fa-solid fa-comments icon-rojo"></i> 3. Pregúntale a la IA sobre el Caso Cargado</h3>
+        <p class="muted-text mb-12">Consulta por fechas, argumentos, riesgos de desnaturalización, pretensiones o puntos a revisar.</p>
+
+        <div id="chat-ia-mensajes" class="chat-box">
+          <div class="msg msg-ia">
+            <strong>Asistente IA:</strong> He cargado el contexto del caso. Pregúntame qué fechas aparecen, qué puntos clave destacan o qué riesgos laborales ves en los hechos.
+          </div>
+        </div>
+
+        <div class="chat-input-row mt-12">
+          <input type="text" id="input-pregunta-ia" placeholder="Ej. ¿Qué fechas importantes aparecen y cuál es el principal riesgo del caso?" onkeydown="if(event.key==='Enter') hacerPreguntaIA()" />
+          <button type="button" class="btn btn-rojo" onclick="hacerPreguntaIA()">
+            <i class="fa-solid fa-paper-plane"></i> Preguntar
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>LexLaboral Perú — Herramienta de apoyo jurídico y gestión laboral. Verifica siempre los criterios normativos y plazos oficiales aplicables a cada caso concreto.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
